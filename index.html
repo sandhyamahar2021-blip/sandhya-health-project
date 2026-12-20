@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A community health-services directory for the area around Gopi Krishna Hall, Chabahil, Kathmandu.">
+  <title>Chabahil Health Services Directory | SDG 3</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Chabahil Health Directory home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Chabahil <strong>Health Directory</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#directory">Directory</a>
+        <a href="#map">Map</a>
+        <a href="#report">Suggest an update</a>
+      </nav>
+      <button id="theme-toggle" class="theme-button" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">UNITED NATIONS · SUSTAINABLE DEVELOPMENT GOAL 3</p>
+          <h1>Find health services around Chabahil.</h1>
+          <p class="hero-copy">A simple local directory to help residents and visitors discover hospitals, clinics, dental services and pharmacies near Gopi Krishna Hall.</p>
+          <a class="primary-link" href="#directory">Explore local services <span aria-hidden="true">→</span></a>
+          <p class="hero-note">Central reference point: Gopi Krishna Hall, Chabahil, Kathmandu.</p>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a healthcare cross and location pin">
+          <div class="art-circle"><span class="art-pin">+</span><span class="art-dot"></span></div>
+          <div class="art-caption">Local information · Community awareness</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">WHY THIS PROJECT?</p>
+          <h2>Health information should be easy to find.</h2>
+        </div>
+        <div class="about-copy">
+          <p><strong>SDG 3</strong> aims to ensure healthy lives and promote well-being for everyone. In a busy area like Chabahil, people may need to find a nearby hospital, clinic, dental service or pharmacy quickly.</p>
+          <p>This student project organizes publicly listed nearby facilities in one place. The first 15 entries are research candidates, not a completed personal survey. Their exact location, services and hours must be checked by visiting or contacting each place before this site is submitted as a real-data assignment.</p>
+          <div class="figure-note"><strong>8.7 doctors per 10,000 people</strong><span>Nepal's density of medical doctors in 2021, from the WHO Nepal health profile (<a href="https://cdn.who.int/media/docs/default-source/health-information-system/mh-profiles/mh_profile_nepal.pdf" target="_blank" rel="noopener">WHO source</a>). It is a national average, so it does not describe Chabahil itself. Source details are in <code>sources.md</code>.</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="map" class="section map-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">AREA MAP</p><h2>Explore the Chabahil area</h2></div>
+          <a class="text-link" href="https://www.openstreetmap.org/?mlat=27.72268&amp;mlon=85.34635#map=16/27.72268/85.34635" target="_blank" rel="noopener">Open larger map ↗</a>
+        </div>
+        <p class="map-intro">The marker shows Gopi Krishna Hall, the project's reference point. Use each facility's Google Maps link in its card to check its own current location and directions. The map does not claim that every candidate has a verified pin.</p>
+        <div class="map-frame">
+          <iframe title="OpenStreetMap centered on Gopi Krishna Hall, Chabahil, Kathmandu"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=85.3380%2C27.7140%2C85.3550%2C27.7310&amp;layer=mapnik&amp;marker=27.72268%2C85.34635"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="map-caption">Map reference: Gopi Krishna Hall · Chabahil, Kathmandu, Nepal · 27.72268, 85.34635.</p>
+      </div>
+    </section>
+
+    <section id="directory" class="section directory-section">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">LOCAL DIRECTORY</p><h2>Health services near you</h2></div>
+          <span id="data-status" class="status-pill" role="status">Loading records…</span>
+        </div>
+        <div class="controls" aria-label="Directory controls">
+          <label class="search-label" for="search-input">Search by name or address
+            <input id="search-input" type="search" placeholder="e.g. pharmacy, Chabahil…" autocomplete="off">
+          </label>
+          <label for="category-filter">Category
+            <select id="category-filter"><option value="all">All categories</option></select>
+          </label>
+          <label for="sort-select">Sort by distance
+            <select id="sort-select">
+              <option value="near">Nearest first</option>
+              <option value="far">Farthest first</option>
+            </select>
+          </label>
+        </div>
+        <div class="summary-grid" aria-live="polite">
+          <div class="summary-card"><span>Matching places</span><strong id="count-summary">0</strong></div>
+          <div class="summary-card"><span>Average listed distance</span><strong id="average-summary">—</strong></div>
+          <div class="summary-card"><span>Saved favourites</span><strong id="favourite-summary">0</strong></div>
+        </div>
+        <section class="chart-panel" aria-labelledby="chart-title">
+          <h3 id="chart-title">Listed distance from Gopi Krishna Hall</h3>
+          <p class="chart-note">Each bar is one matching place. It follows your search, filter and sort.</p>
+          <ol id="distance-chart" class="bar-chart"></ol>
+        </section>
+        <div id="directory-message" class="message" role="status" hidden></div>
+        <div id="records-grid" class="records-grid" aria-live="polite"></div>
+        <p class="data-caution">Distances are approximate third-party directory figures. Please verify the location and services yourself. Do not rely on this student directory for emergencies.</p>
+      </div>
+    </section>
+
+    <section id="report" class="section report-section">
+      <div class="container report-grid">
+        <div>
+          <p class="eyebrow">COMMUNITY CONTRIBUTION</p>
+          <h2>Report a new place or an update.</h2>
+          <p>Know a nearby health facility? Add it to this browser's directory. Your entry is saved on this device using localStorage and is not automatically sent to the project owner.</p>
+          <p class="small-note">For your assignment, record the visit date and the person/source you asked in <code>sources.md</code>. Do not publish private phone numbers.</p>
+        </div>
+        <form id="report-form" novalidate>
+          <div class="form-field">
+            <label for="place-name">Place name <span aria-hidden="true">*</span></label>
+            <input id="place-name" name="name" required minlength="2" maxlength="90">
+            <small class="field-error" id="name-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="place-category">Category <span aria-hidden="true">*</span></label>
+            <select id="place-category" name="category" required>
+              <option value="">Choose a category</option>
+              <option>Hospital</option><option>Clinic</option><option>Pharmacy</option><option>Dental clinic</option><option>Laboratory</option><option>Other</option>
+            </select>
+            <small class="field-error" id="category-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="place-address">Address / nearby landmark <span aria-hidden="true">*</span></label>
+            <input id="place-address" name="address" required minlength="4" maxlength="120">
+            <small class="field-error" id="address-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="place-distance">Approximate distance from Gopi Krishna Hall (metres) <span aria-hidden="true">*</span></label>
+            <input id="place-distance" name="distanceMeters" type="number" min="0" max="20000" step="1" required>
+            <small class="field-error" id="distance-error"></small>
+          </div>
+          <button class="primary-button" type="submit">Add place to this browser</button>
+          <p id="form-success" class="success-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Chabahil Health Directory</strong><br>Student project · BIT60124 Web Technology · SDG 3</p>
+      <p>Central reference: Gopi Krishna Hall, Chabahil, Kathmandu, Nepal.</p>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
